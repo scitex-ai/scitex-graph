@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "scitex-graph"
-version = "0.1.0"
-description = "Aggregate, compare, and export directed paths."
+version = "0.2.0"
+description = "General graph traversal, ordering, and path aggregation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
