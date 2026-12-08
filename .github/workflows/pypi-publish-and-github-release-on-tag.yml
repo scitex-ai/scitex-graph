@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
     inputs:
@@ -35,7 +36,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Validate release tag
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'workflow_dispatch' || github.ref_type == 'tag'
         env:
           RELEASE_TAG: ${{ inputs.version || github.ref_name }}
         shell: bash
@@ -61,8 +62,9 @@ jobs:
         if: matrix.python == '3.12'
         env:
           RELEASE_TAG: ${{ inputs.version || github.ref_name }}
+          QUALIFY_RELEASE: ${{ github.event_name == 'workflow_dispatch' || github.ref_type == 'tag' }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+          if [[ "$QUALIFY_RELEASE" == true ]]; then
             python - <<'PY'
           import os
           import tomllib
@@ -77,7 +79,7 @@ jobs:
           python -m pip install dist/*.whl
           python -c 'import scitex_graph; assert scitex_graph.aggregate([["A", "B"]]).path_count == 1'
       - name: Retain qualified distributions
-        if: matrix.python == '3.12' && github.event_name != 'pull_request'
+        if: matrix.python == '3.12' && (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: distributions
