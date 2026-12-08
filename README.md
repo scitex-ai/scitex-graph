@@ -1,5 +1,9 @@
 # SciTeX Graph
 
+<p align="center">
+  <a href="https://scitex.ai"><img src="https://raw.githubusercontent.com/scitex-ai/.github/7dcc33cc93d44983710e5e3b19a73853766c2483/profile/assets/scitex-icon.png" alt="SciTeX" width="80"></a>
+</p>
+
 SciTeX Graph is a standard-library toolkit for directed and undirected graphs. It supports topology traversal and ordering, plus aggregation and export of observed paths.
 
 ```bash
